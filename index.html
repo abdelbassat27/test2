@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- منع محركات البحث من أرشفة الموقع أو تتبع الروابط -->
+  <meta name="robots" content="noindex, nofollow" />
+
+  <title>مساحتنا</title>
+
+  <!-- خطوط عربية: خط أدبي رقيق للعناوين (Amiri) + خط واضح للنصوص (Tajawal) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS عبر CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // تخصيص نظام الألوان والخطوط الخاص بالمشروع (Design Tokens)
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: "#FFFCF8",       // الخلفية الأساسية
+            blush: "#F7E4DD",       // خلفية القسم الجانبي / التدرجات
+            "blush-deep": "#F0CBBE",// توقف تدرج ثانٍ، أعمق قليلاً
+            rose: "#C97B90",        // اللون الأساسي (لمسات، حدود)
+            "rose-deep": "#8E4A5E", // نبيذي وردي غامق — للعناوين والأزرار
+            gold: "#B8935A",        // ذهبي عتيق للخطوط والزخارف
+            "gold-light": "#E7C88F",// ذهبي فاتح للمعان والتوهج
+            ink: "#3E2E2C",         // لون النص الأساسي
+            "ink-soft": "#8B7573",  // لون النص الثانوي
+          },
+          fontFamily: {
+            display: ["'Amiri'", "serif"],     // عناوين أدبية رقيقة
+            body: ["'Tajawal'", "sans-serif"],  // لكل النصوص والحقول
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="custom.css" />
+</head>
+
+<body class="bg-ivory font-body text-ink antialiased min-h-screen">
+
+  <!-- ======================= شاشة تسجيل الدخول ======================= -->
+  <!-- هذه هي الشاشة الوحيدة الظاهرة قبل نجاح تسجيل الدخول -->
+  <main id="login-screen" class="min-h-screen w-full grid lg:grid-cols-2">
+
+    <!-- القسم الزخرفي (يظهر في الشاشات الكبيرة، ويتحول لشريط علوي صغير في الجوال) -->
+    <section
+      class="relative order-1 lg:order-2 deco-panel overflow-hidden flex items-center justify-center py-14 lg:py-0"
+      aria-hidden="true"
+    >
+      <!-- توهجات تدرّجية دافئة في الخلفية -->
+      <div class="glow-blob glow-blob-1"></div>
+      <div class="glow-blob glow-blob-2"></div>
+
+      <!-- بتلات متطايرة (عنصر التوقيع البصري) -->
+      <div class="petals">
+        <span class="petal petal-1"></span>
+        <span class="petal petal-2"></span>
+        <span class="petal petal-3"></span>
+        <span class="petal petal-4"></span>
+        <span class="petal petal-5"></span>
+      </div>
+
+      <!-- رسم خطي لخاتمين متشابكين، يُرسم تدريجياً عند تحميل الصفحة -->
+      <div class="relative z-10 flex flex-col items-center">
+        <svg
+          viewBox="0 0 240 160"
+          class="rings-svg w-40 sm:w-52 lg:w-60"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <circle cx="95" cy="80" r="46" fill="none" stroke="#B8935A" stroke-width="2" class="ring ring-a" />
+          <circle cx="145" cy="80" r="46" fill="none" stroke="#8E4A5E" stroke-width="2" class="ring ring-b" />
+        </svg>
+        <p class="deco-caption">لكل يوم قصة، ولكل قصة مكانها هنا</p>
+      </div>
+    </section>
+
+    <!-- بطاقة تسجيل الدخول -->
+    <section class="order-2 lg:order-1 flex items-center justify-center px-6 py-12 sm:py-16">
+      <div class="w-full max-w-sm">
+
+        <header class="text-center mb-8">
+          <p class="font-display italic text-5xl sm:text-6xl text-rose-deep leading-tight">مساحتنا</p>
+          <div class="ornament-divider" aria-hidden="true"><span></span><i></i><span></span></div>
+          <p class="text-sm text-ink-soft">هذه الزاوية لنا وحدنا فقط</p>
+        </header>
+
+        <form id="login-form" class="space-y-5" novalidate>
+
+          <!-- البريد الإلكتروني -->
+          <div>
+            <label for="email" class="block text-sm text-ink-soft mb-1.5">البريد الإلكتروني</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              autocomplete="username"
+              required
+              class="auth-input"
+              placeholder="example@email.com"
+            />
+          </div>
+
+          <!-- كلمة المرور -->
+          <div>
+            <label for="password" class="block text-sm text-ink-soft mb-1.5">كلمة المرور</label>
+            <div class="relative">
+              <input
+                type="password"
+                id="password"
+                name="password"
+                autocomplete="current-password"
+                required
+                class="auth-input"
+                placeholder="••••••••"
+              />
+              <button
+                type="button"
+                id="toggle-password"
+                class="absolute left-3 top-1/2 -translate-y-1/2 text-ink-soft text-xs hover:text-rose-deep transition"
+                aria-label="إظهار كلمة المرور"
+              >
+                إظهار
+              </button>
+            </div>
+          </div>
+
+          <!-- رسالة الخطأ (مخفية افتراضياً) -->
+          <p
+            id="login-error"
+            class="hidden text-sm text-rose-deep bg-rose/10 border border-rose/30 rounded-xl px-4 py-2.5 text-center"
+            role="alert"
+          ></p>
+
+          <!-- زر الدخول -->
+          <button
+            type="submit"
+            id="login-submit"
+            class="auth-submit"
+          >
+            <span id="login-submit-text">دخول</span>
+            <!-- مؤشر تحميل بسيط، يظهر أثناء التحقق -->
+            <svg id="login-spinner" class="hidden animate-spin h-4 w-4" viewBox="0 0 24 24" fill="none">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+            </svg>
+          </button>
+        </form>
+
+        <p class="text-center text-xs text-ink-soft/70 mt-8">
+          مساحة خاصة — الدخول مقتصر على حساب واحد محدد مسبقاً
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================= مساحة التطبيق (بعد الدخول) ======================= -->
+  <!-- تبقى مخفية بالكامل عبر hidden حتى تتحقق حالة الدخول من Firebase -->
+  <main id="app-shell" class="hidden min-h-screen app-bg">
+    <header class="app-header">
+      <p class="font-display italic text-3xl text-rose-deep">مساحتنا</p>
+      <button
+        id="logout-btn"
+        class="text-sm text-ink-soft hover:text-rose-deep transition"
+      >
+        تسجيل الخروج
+      </button>
+    </header>
+
+    <!-- شريط تنقّل بين أقسام التطبيق -->
+    <nav class="tab-nav" aria-label="أقسام التطبيق">
+      <button type="button" data-tab="counter" class="tab-btn is-active">عداد الأيام</button>
+      <button type="button" data-tab="timeline" class="tab-btn">الخط الزمني</button>
+      <button type="button" data-tab="gallery" class="tab-btn">معرض الصور</button>
+      <button type="button" data-tab="letters" class="tab-btn">الرسائل</button>
+      <button type="button" data-tab="chat" class="tab-btn">
+        الدردشة
+        <span id="chat-badge" class="chat-badge hidden">0</span>
+      </button>
+    </nav>
+
+    <!-- ======================= قسم: مساحتنا / Our Space ======================= -->
+    <section data-panel="counter" class="px-5 py-10 sm:py-14">
+      <div class="our-space-home">
+        <div class="home-petals" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+        </div>
+
+        <div class="hero-rings" aria-hidden="true">
+          <svg viewBox="0 0 260 170">
+            <circle cx="103" cy="85" r="58" class="hero-ring ring-one"/>
+            <circle cx="157" cy="85" r="58" class="hero-ring ring-two"/>
+            <path d="M130 72c-8-14-33-8-33 9 0 18 33 34 33 34s33-16 33-34c0-17-25-23-33-9Z" class="hero-heart"/>
+          </svg>
+        </div>
+
+        <p class="home-kicker">❦ هذه الزاوية لنا وحدنا ❦</p>
+        <h2 class="home-title">منذ أن أصبحنا <span>"نحن"</span></h2>
+        <div class="ornament-divider home-divider" aria-hidden="true"><span></span><i></i><span></span></div>
+        <p id="counter-since" class="home-since"></p>
+
+        <div class="counter-grid" aria-label="الوقت المنقضي منذ بداية العلاقة">
+          <div class="counter-card"><span id="count-years" class="counter-number">0</span><span class="counter-label">سنة</span></div>
+          <div class="counter-card"><span id="count-months" class="counter-number">0</span><span class="counter-label">شهر</span></div>
+          <div class="counter-card"><span id="count-days" class="counter-number">0</span><span class="counter-label">يوم</span></div>
+          <div class="counter-card"><span id="count-hours" class="counter-number">00</span><span class="counter-label">ساعة</span></div>
+          <div class="counter-card"><span id="count-minutes" class="counter-number">00</span><span class="counter-label">دقيقة</span></div>
+          <div class="counter-card"><span id="count-seconds" class="counter-number">00</span><span class="counter-label">ثانية</span></div>
+        </div>
+        <p id="counter-total-days" class="home-total-days"></p>
+
+        <div class="love-ping-wrap">
+          <button id="love-ping" class="love-ping" type="button" aria-label="إرسال نبضة حب">
+            <span class="love-ping-glow"></span><span class="love-ping-heart">♥</span>
+          </button>
+          <p>نبضة حب</p>
+          <span id="love-ping-status">نبضة صغيرة تقول: أنا أفكر فيك ✦</span>
+        </div>
+
+        <div class="home-feature-grid">
+          <article class="quote-letter">
+            <div class="letter-paper">
+              <div class="letter-fold"></div>
+              <div class="wax-seal" aria-hidden="true">♥</div>
+              <p class="feature-eyebrow">مقولة اليوم</p>
+              <blockquote id="daily-quote" class="daily-quote"></blockquote>
+              <p id="daily-quote-author" class="quote-author"></p>
+            </div>
+          </article>
+
+          <article class="goals-card">
+            <div class="feature-heading">
+              <div>
+                <p class="feature-eyebrow">صندوق الأهداف المشتركة</p>
+                <h3>أشياء نريد أن نعيشها معًا</h3>
+              </div>
+              <span class="goal-sparkle">✦</span>
+            </div>
+            <form id="goal-form" class="goal-form">
+              <input id="goal-input" class="goal-input" type="text" maxlength="100"
+                     placeholder="أضيفا حلمًا جديدًا..." autocomplete="off">
+              <button class="goal-add" type="submit" aria-label="إضافة هدف">+</button>
+            </form>
+            <ul id="goals-list" class="goals-list"></ul>
+            <p id="goals-empty" class="goals-empty">اكتبا أول حلم يستحق أن يصبح ذكرى 🤍</p>
+          </article>
+        </div>
+
+        <section class="theme-section" aria-labelledby="theme-title">
+          <div class="feature-heading theme-heading">
+            <div>
+              <p class="feature-eyebrow">اختيار الأنماط البصرية</p>
+              <h3 id="theme-title">اختارا لون مساحتكما</h3>
+            </div>
+            <span class="theme-current" id="theme-current">الوردي العتيق</span>
+          </div>
+          <div class="theme-switcher" role="radiogroup" aria-label="اختيار النمط البصري">
+            <button type="button" class="theme-option is-selected" data-theme="rose" role="radio" aria-checked="true"><span class="theme-swatch rose-swatch"></span><span>الوردي العتيق</span></button>
+            <button type="button" class="theme-option" data-theme="lavender" role="radio" aria-checked="false"><span class="theme-swatch lavender-swatch"></span><span>اللافندر الناعم</span></button>
+            <button type="button" class="theme-option" data-theme="emerald" role="radio" aria-checked="false"><span class="theme-swatch emerald-swatch"></span><span>الزمردي</span></button>
+            <button type="button" class="theme-option" data-theme="night" role="radio" aria-checked="false"><span class="theme-swatch night-swatch"></span><span>سماء الليل</span></button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ======================= قسم: الخط الزمني (Timeline) ======================= -->
+    <section data-panel="timeline" class="hidden px-6 py-10 sm:py-14">
+      <div class="max-w-2xl mx-auto">
+
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="font-display italic text-2xl sm:text-3xl text-rose-deep">خط ذكرياتنا</h2>
+          <button type="button" id="timeline-add-toggle" class="add-btn">+ إضافة ذكرى</button>
+        </div>
+        <div class="ornament-divider ornament-divider-start" aria-hidden="true"><span></span><i></i></div>
+        <div class="h-4"></div>
+
+        <!-- نموذج إضافة ذكرى جديدة (مخفي افتراضياً) -->
+        <form id="timeline-form" class="entry-form hidden">
+          <div>
+            <label for="timeline-date" class="entry-label">التاريخ</label>
+            <input type="date" id="timeline-date" required class="entry-input" />
+          </div>
+          <div>
+            <label for="timeline-desc" class="entry-label">الوصف</label>
+            <textarea id="timeline-desc" rows="3" required class="entry-input" placeholder="ماذا حدث في هذا اليوم؟"></textarea>
+          </div>
+          <div>
+            <label for="timeline-image" class="entry-label">صورة (اختياري)</label>
+            <input type="file" id="timeline-image" accept="image/*" class="entry-input-file" />
+          </div>
+          <div class="flex items-center gap-2 pt-1">
+            <button type="submit" class="save-btn">
+              <span id="timeline-save-text">حفظ الذكرى</span>
+            </button>
+            <button type="button" id="timeline-cancel" class="cancel-btn">إلغاء</button>
+          </div>
+        </form>
+
+        <!-- قائمة الأحداث -->
+        <ol id="timeline-list" class="timeline-list mt-8"></ol>
+
+        <!-- حالة فارغة -->
+        <p id="timeline-empty" class="empty-state hidden">لا توجد ذكريات بعد — أضيفا أول لحظة تستحق التوثيق 🤍</p>
+      </div>
+    </section>
+
+    <!-- ======================= قسم: معرض الصور (Gallery) ======================= -->
+    <section data-panel="gallery" class="hidden px-6 py-10 sm:py-14">
+      <div class="max-w-4xl mx-auto">
+
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="font-display italic text-2xl sm:text-3xl text-rose-deep">معرض الصور</h2>
+          <button type="button" id="gallery-add-toggle" class="add-btn">+ إضافة صورة</button>
+        </div>
+        <div class="ornament-divider ornament-divider-start" aria-hidden="true"><span></span><i></i></div>
+        <div class="h-4"></div>
+
+        <!-- نموذج رفع صورة جديدة (مخفي افتراضياً) -->
+        <form id="gallery-form" class="entry-form hidden">
+          <div>
+            <label for="gallery-image" class="entry-label">اختر صورة</label>
+            <input type="file" id="gallery-image" accept="image/*" required class="entry-input-file" />
+          </div>
+          <div>
+            <label for="gallery-caption" class="entry-label">تعليق (اختياري)</label>
+            <input type="text" id="gallery-caption" class="entry-input" placeholder="لحظة من ..." />
+          </div>
+          <div class="flex items-center gap-2 pt-1">
+            <button type="submit" class="save-btn">
+              <span id="gallery-save-text">رفع الصورة</span>
+            </button>
+            <button type="button" id="gallery-cancel" class="cancel-btn">إلغاء</button>
+          </div>
+        </form>
+
+        <!-- شبكة الصور -->
+        <div id="gallery-grid" class="gallery-grid mt-8"></div>
+
+        <!-- حالة فارغة -->
+        <p id="gallery-empty" class="empty-state hidden">لا صور بعد — أضيفا أول صورة لمعرضكما 🤍</p>
+      </div>
+    </section>
+
+    <!-- ======================= قسم: الرسائل (Digital Letters) ======================= -->
+    <section data-panel="letters" class="hidden px-6 py-10 sm:py-14">
+      <div class="max-w-2xl mx-auto">
+
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="font-display italic text-2xl sm:text-3xl text-rose-deep">رسائلنا</h2>
+          <button type="button" id="letters-add-toggle" class="add-btn">+ كتابة رسالة</button>
+        </div>
+        <div class="ornament-divider ornament-divider-start" aria-hidden="true"><span></span><i></i></div>
+        <div class="h-4"></div>
+
+        <!-- نموذج كتابة رسالة جديدة (مخفي افتراضياً) -->
+        <form id="letters-form" class="entry-form hidden">
+          <div>
+            <label for="letter-title" class="entry-label">العنوان</label>
+            <input type="text" id="letter-title" required class="entry-input" placeholder="مثال: في يوم عادي جداً" />
+          </div>
+          <div>
+            <label for="letter-content" class="entry-label">الرسالة</label>
+            <textarea id="letter-content" rows="5" required class="entry-input" placeholder="اكتب/ي ما يجول في خاطرك..."></textarea>
+          </div>
+          <div class="flex items-center gap-2 pt-1">
+            <button type="submit" class="save-btn">
+              <span id="letters-save-text">حفظ الرسالة</span>
+            </button>
+            <button type="button" id="letters-cancel" class="cancel-btn">إلغاء</button>
+          </div>
+        </form>
+
+        <!-- قائمة الرسائل -->
+        <div id="letters-list" class="letters-list mt-8"></div>
+
+        <!-- حالة فارغة -->
+        <p id="letters-empty" class="empty-state hidden">لا رسائل بعد — اكتبا أول كلمة لبعضكما 🤍</p>
+      </div>
+    </section>
+
+    <!-- ======================= قسم: الدردشة المباشرة (Chat) ======================= -->
+    <section id="chat-panel" data-panel="chat" class="hidden px-6 py-10 sm:py-14">
+      <div class="max-w-2xl mx-auto">
+
+        <h2 class="font-display italic text-2xl sm:text-3xl text-rose-deep mb-2">حديثنا اليومي</h2>
+        <div class="ornament-divider ornament-divider-start" aria-hidden="true"><span></span><i></i></div>
+
+        <!-- حاوية الرسائل -->
+        <div class="chat-container">
+          <div id="chat-messages" role="log" aria-label="قائمة الرسائل"></div>
+          <div id="typing-indicator" class="typing-indicator hidden">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <!-- منطقة الإدخال -->
+        <div class="chat-input-area">
+          <!-- لوحة الرموز التعبيرية (مخفية افتراضياً) -->
+          <div id="emoji-panel" class="emoji-panel hidden"></div>
+
+          <!-- صف الإدخال والأزرار -->
+          <div class="chat-input-wrapper">
+            <textarea
+              id="chat-input"
+              class="chat-input"
+              placeholder="اكتب/ي رسالة..."
+              rows="1"
+            ></textarea>
+            <div class="chat-controls">
+              <button
+                type="button"
+                id="chat-emoji-picker"
+                class="chat-control-btn"
+                title="رموز تعبيرية"
+                aria-label="فتح لوحة الرموز التعبيرية"
+              >
+                😊
+              </button>
+              <button
+                type="button"
+                id="chat-attach-image"
+                class="chat-control-btn"
+                title="إرفاق صورة"
+                aria-label="إرفاق صورة"
+              >
+                📷
+              </button>
+              <button
+                type="button"
+                id="chat-send"
+                class="chat-control-btn"
+                title="إرسال الرسالة"
+                aria-label="إرسال الرسالة"
+              >
+                📤
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="love-burst" class="love-burst hidden" aria-hidden="true"></div>
+
+  <!-- ======================= صندوق تكبير الصورة (Lightbox) ======================= -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="تكبير الصورة">
+    <button type="button" id="lightbox-close" class="lightbox-close" aria-label="إغلاق">✕</button>
+    <img id="lightbox-img" src="" alt="" class="lightbox-img" />
+  </div>
+
+  <!-- شاشة تحميل أولية بينما يتحقق Firebase من حالة الجلسة -->
+  <div
+    id="boot-loader"
+    class="fixed inset-0 bg-ivory flex items-center justify-center z-50"
+  >
+    <p class="font-display text-3xl text-rose-deep animate-pulse">مساحتنا</p>
+  </div>
+
+  <!-- ======================= Firebase: الإعداد + منطق تسجيل الدخول ======================= -->
+  <script type="module">
+    // استيراد ChatManager من ملف chat.js
+    import ChatManager from "./chat.js";
+
+    // -------- باقي الكود الموجود --------
+    // 1) استيراد أدوات Firebase (نسخة Modular v10 عبر CDN)
+    // --------
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged,
+    } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      deleteDoc,
+      doc,
+      setDoc,
+      updateDoc,
+      query,
+      orderBy,
+      onSnapshot,
+      serverTimestamp,
+    } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
+    import {
+      getStorage,
+      ref,
+      uploadBytes,
+      getDownloadURL,
+      deleteObject,
+    } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-storage.js";
+
+    // 2) إعدادات مشروع Firebase الخاص بك
+    const firebaseConfig = {
+      apiKey: "AIzaSyDWcU0G6LQSnSjhoXseoQzuyl_SWwKI5hI",
+      authDomain: "our-lives-a2007a.firebaseapp.com",
+      projectId: "our-lives-a2007a",
+      storageBucket: "our-lives-a2007a.firebasestorage.app",
+      messagingSenderId: "162763000905",
+      appId: "1:162763000905:web:9ab7c9a2b430cf25450398",
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const storage = getStorage(app);
+
+    // 3) عناصر الصفحة
+    const loginScreen = document.getElementById("login-screen");
+    const appShell = document.getElementById("app-shell");
+    const bootLoader = document.getElementById("boot-loader");
+
+    const loginForm = document.getElementById("login-form");
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+    const loginError = document.getElementById("login-error");
+    const submitBtn = document.getElementById("login-submit");
+    const submitText = document.getElementById("login-submit-text");
+    const spinner = document.getElementById("login-spinner");
+    const togglePasswordBtn = document.getElementById("toggle-password");
+    const logoutBtn = document.getElementById("logout-btn");
+
+    // عناصر عداد الأيام (Love Counter)
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    const panels = document.querySelectorAll("[data-panel]");
+    const counterSince = document.getElementById("counter-since");
+    const counterTotalDays = document.getElementById("counter-total-days");
+    const countYears = document.getElementById("count-years");
+    const countMonths = document.getElementById("count-months");
+    const countDays = document.getElementById("count-days");
+    const countHours = document.getElementById("count-hours");
+    const countMinutes = document.getElementById("count-minutes");
+    const countSeconds = document.getElementById("count-seconds");
+    // عناصر مساحتنا الجديدة
+    const lovePing = document.getElementById("love-ping");
+    const loveBurst = document.getElementById("love-burst");
+    const lovePingStatus = document.getElementById("love-ping-status");
+    const dailyQuote = document.getElementById("daily-quote");
+    const dailyQuoteAuthor = document.getElementById("daily-quote-author");
+    const goalForm = document.getElementById("goal-form");
+    const goalInput = document.getElementById("goal-input");
+    const goalsList = document.getElementById("goals-list");
+    const goalsEmpty = document.getElementById("goals-empty");
+    const themeCurrent = document.getElementById("theme-current");
+    const themeOptions = document.querySelectorAll(".theme-option");
+
+
+
+    // عناصر الخط الزمني (Timeline)
+    const timelineAddToggle = document.getElementById("timeline-add-toggle");
+    const timelineForm = document.getElementById("timeline-form");
+    const timelineCancel = document.getElementById("timeline-cancel");
+    const timelineDateInput = document.getElementById("timeline-date");
+    const timelineDescInput = document.getElementById("timeline-desc");
+    const timelineImageInput = document.getElementById("timeline-image");
+    const timelineSaveText = document.getElementById("timeline-save-text");
+    const timelineList = document.getElementById("timeline-list");
+    const timelineEmpty = document.getElementById("timeline-empty");
+
+    // عناصر معرض الصور (Gallery)
+    const galleryAddToggle = document.getElementById("gallery-add-toggle");
+    const galleryForm = document.getElementById("gallery-form");
+    const galleryCancel = document.getElementById("gallery-cancel");
+    const galleryImageInput = document.getElementById("gallery-image");
+    const galleryCaptionInput = document.getElementById("gallery-caption");
+    const gallerySaveText = document.getElementById("gallery-save-text");
+    const galleryGrid = document.getElementById("gallery-grid");
+    const galleryEmpty = document.getElementById("gallery-empty");
+
+    // عناصر الرسائل (Letters)
+    const lettersAddToggle = document.getElementById("letters-add-toggle");
+    const lettersForm = document.getElementById("letters-form");
+    const lettersCancel = document.getElementById("letters-cancel");
+    const letterTitleInput = document.getElementById("letter-title");
+    const letterContentInput = document.getElementById("letter-content");
+    const lettersSaveText = document.getElementById("letters-save-text");
+    const lettersList = document.getElementById("letters-list");
+    const lettersEmpty = document.getElementById("letters-empty");
+
+    // صندوق تكبير الصورة (Lightbox)
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const lightboxClose = document.getElementById("lightbox-close");
+
+    // متغير ChatManager (سيُهيأ بعد تسجيل الدخول)
+    let chatManager = null;
+
+    // 4) المسار المحمي (Protected Route)
+    onAuthStateChanged(auth, (user) => {
+      bootLoader.classList.add("hidden");
+
+      if (user) {
+        loginScreen.classList.add("hidden");
+        appShell.classList.remove("hidden");
+        
+        // تهيئة ChatManager بعد تسجيل الدخول
+        if (!chatManager) {
+          chatManager = new ChatManager(db, storage, auth);
+          chatManager.setCurrentUser(user);
+        }
+        
+        startLoveCounter();
+        initOurSpace(user);
+        initTimeline();
+        initGallery();
+        initLetters();
+      } else {
+        appShell.classList.add("hidden");
+        loginScreen.classList.remove("hidden");
+      }
+    });
+
+    // 5) إرسال نموذج تسجيل الدخول
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      hideError();
+      setLoading(true);
+
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+      } catch (err) {
+        showError(mapFirebaseError(err.code));
+      } finally {
+        setLoading(false);
+      }
+    });
+
+    // 6) تسجيل الخروج
+    logoutBtn?.addEventListener("click", async () => {
+      await signOut(auth);
+    });
+
+    // 7) إظهار / إخفاء كلمة المرور
+    togglePasswordBtn.addEventListener("click", () => {
+      const isHidden = passwordInput.type === "password";
+      passwordInput.type = isHidden ? "text" : "password";
+      togglePasswordBtn.textContent = isHidden ? "إخفاء" : "إظهار";
+      togglePasswordBtn.setAttribute(
+        "aria-label",
+        isHidden ? "إخفاء كلمة المرور" : "إظهار كلمة المرور"
+      );
+    });
+
+    // 8) دوال مساعدة
+    function setLoading(isLoading) {
+      submitBtn.disabled = isLoading;
+      submitBtn.classList.toggle("opacity-70", isLoading);
+      submitBtn.classList.toggle("cursor-not-allowed", isLoading);
+      spinner.classList.toggle("hidden", !isLoading);
+      submitText.textContent = isLoading ? "جارٍ التحقق..." : "دخول";
+    }
+
+    function showError(message) {
+      loginError.textContent = message;
+      loginError.classList.remove("hidden");
+    }
+
+    function hideError() {
+      loginError.classList.add("hidden");
+      loginError.textContent = "";
+    }
+
+    function mapFirebaseError(code) {
+      switch (code) {
+        case "auth/invalid-email":
+          return "صيغة البريد الإلكتروني غير صحيحة.";
+        case "auth/user-not-found":
+        case "auth/wrong-password":
+        case "auth/invalid-credential":
+          return "البريد الإلكتروني أو كلمة المرور غير صحيحة.";
+        case "auth/too-many-requests":
+          return "محاولات كثيرة متتالية. يرجى الانتظار قليلاً ثم إعادة المحاولة.";
+        case "auth/network-request-failed":
+          return "تعذّر الاتصال بالخادم. تحقق من اتصالك بالإنترنت.";
+        default:
+          return "حدث خطأ غير متوقع. حاول مرة أخرى.";
+      }
+    }
+
+    // 9) التنقّل بين الأقسام (Tabs)
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+
+        tabButtons.forEach((b) => b.classList.toggle("is-active", b === btn));
+        panels.forEach((panel) =>
+          panel.classList.toggle("hidden", panel.dataset.panel !== target)
+        );
+      });
+    });
+
+    // 10) عداد الأيام (Love Counter)
+    const RELATIONSHIP_START_DATE = new Date("2023-02-03T00:00:00+01:00");
+
+    let loveCounterInterval = null;
+
+    function startLoveCounter() {
+      if (loveCounterInterval) return;
+
+      counterSince.textContent = `منذ ${formatArabicDate(RELATIONSHIP_START_DATE)}`;
+
+      renderLoveCounter();
+      loveCounterInterval = setInterval(renderLoveCounter, 1000);
+    }
+
+    function renderLoveCounter() {
+      const elapsed = calculateElapsed(RELATIONSHIP_START_DATE, new Date());
+
+      countYears.textContent = elapsed.years;
+      countMonths.textContent = elapsed.months;
+      countDays.textContent = elapsed.days;
+      countHours.textContent = String(elapsed.hours).padStart(2, "0");
+      countMinutes.textContent = String(elapsed.minutes).padStart(2, "0");
+      countSeconds.textContent = String(elapsed.seconds).padStart(2, "0");
+
+      const totalDays = Math.floor(
+        (new Date() - RELATIONSHIP_START_DATE) / (1000 * 60 * 60 * 24)
+      );
+      counterTotalDays.textContent = `${totalDays.toLocaleString("ar")} يوماً معاً بالمجموع`;
+    }
+
+    function calculateElapsed(start, now) {
+      let years = now.getFullYear() - start.getFullYear();
+      let months = now.getMonth() - start.getMonth();
+      let days = now.getDate() - start.getDate();
+      let hours = now.getHours() - start.getHours();
+      let minutes = now.getMinutes() - start.getMinutes();
+      let seconds = now.getSeconds() - start.getSeconds();
+
+      if (seconds < 0) {
+        seconds += 60;
+        minutes--;
+      }
+      if (minutes < 0) {
+        minutes += 60;
+        hours--;
+      }
+      if (hours < 0) {
+        hours += 24;
+        days--;
+      }
+      if (days < 0) {
+        const prevMonthLastDay = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+        days += prevMonthLastDay;
+        months--;
+      }
+      if (months < 0) {
+        months += 12;
+        years--;
+      }
+
+      return { years, months, days, hours, minutes, seconds };
+    }
+
+    function formatArabicDate(date) {
+      return date.toLocaleDateString("ar-EG", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      });
+    }
+
+    // 10.5) مساحتنا — بيانات مشتركة عبر Firestore
+    const DAILY_QUOTES = [
+      ["وفي كل مرة أختارك فيها، أشعر أنني اخترت أجمل ما في الحياة.", "— لنا، كل يوم"],
+      ["ليس المهم كم مضى من الوقت، بل كم من الحياة أصبح أجمل منذ التقينا.", "— مساحتنا"],
+      ["أنت الصفحة التي أحب أن أعود إليها مهما طال الطريق.", "— حكايتنا"],
+      ["بعض الأشخاص يصبحون وطنًا دون أن نغادر مكاننا.", "— نحن"],
+      ["لو عاد بنا الوقت، سأختار الطريق نفسه ما دام نهايته أنت.", "— إلى الأبد"],
+      ["أجمل الذكريات هي التي تبقى دافئة في القلب بعد أن تنتهي اللحظة.", "— ذكرى لنا"]
+    ];
+
+    const THEME_NAMES = {
+      rose: "الوردي العتيق",
+      lavender: "اللافندر الناعم",
+      emerald: "الزمردي",
+      night: "سماء الليل"
+    };
+
+    let ourSpaceInitialized = false;
+    let goalsUnsubscribe = null;
+    let themeUnsubscribe = null;
+    let pingUnsubscribe = null;
+
+    function initOurSpace(user) {
+      if (!ourSpaceInitialized) {
+        ourSpaceInitialized = true;
+        initDailyQuote();
+        initGoalComposer();
+        initThemePicker();
+        initLovePing(user);
+      }
+
+      if (!goalsUnsubscribe) {
+        const goalsQuery = query(collection(db, "sharedGoals"), orderBy("createdAt", "desc"));
+        goalsUnsubscribe = onSnapshot(goalsQuery, (snapshot) => {
+          renderGoals(snapshot.docs.map(s => ({ id: s.id, ...s.data() })));
+        }, (err) => {
+          console.error("Goals listener:", err);
+          goalsEmpty.textContent = "تعذّر تحميل الأهداف المشتركة.";
+          goalsEmpty.classList.remove("hidden");
+        });
+      }
+
+      if (!themeUnsubscribe) {
+        themeUnsubscribe = onSnapshot(doc(db, "spaceSettings", "theme"), (snap) => {
+          const theme = snap.exists() ? (snap.data().value || "rose") : "rose";
+          applyTheme(theme);
+        }, (err) => console.error("Theme listener:", err));
+      }
+    }
+
+    function initDailyQuote() {
+      const dayIndex = Math.floor(Date.now() / 86400000) % DAILY_QUOTES.length;
+      const [quote, author] = DAILY_QUOTES[dayIndex];
+      dailyQuote.textContent = `“${quote}”`;
+      dailyQuoteAuthor.textContent = author;
+    }
+
+    function initGoalComposer() {
+      goalForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const text = goalInput.value.trim();
+        if (!text) return;
+
+        const button = goalForm.querySelector(".goal-add");
+        button.disabled = true;
+        try {
+          await addDoc(collection(db, "sharedGoals"), {
+            text,
+            done: false,
+            createdAt: serverTimestamp(),
+            createdBy: auth.currentUser?.uid || null
+          });
+          goalInput.value = "";
+          goalInput.focus();
+        } catch (err) {
+          console.error(err);
+          alert("تعذّر حفظ الهدف المشترك.");
+        } finally {
+          button.disabled = false;
+        }
+      });
+    }
+
+    function renderGoals(goals) {
+      goalsList.innerHTML = "";
+      goalsEmpty.classList.toggle("hidden", goals.length > 0);
+
+      goals.forEach((goal) => {
+        const li = document.createElement("li");
+        li.className = `goal-item ${goal.done ? "is-done" : ""}`;
+        li.innerHTML = `
+          <button type="button" class="goal-check" aria-label="${goal.done ? "إلغاء إنجاز الهدف" : "إنجاز الهدف"}" aria-pressed="${!!goal.done}"><span>✓</span></button>
+          <span class="goal-text"></span>
+          <button type="button" class="goal-delete" aria-label="حذف الهدف">×</button>
+        `;
+        li.querySelector(".goal-text").textContent = goal.text;
+
+        li.querySelector(".goal-check").addEventListener("click", async () => {
+          try {
+            await updateDoc(doc(db, "sharedGoals", goal.id), { done: !goal.done });
+          } catch (err) {
+            console.error(err);
+            alert("تعذّر تحديث الهدف.");
+          }
+        });
+
+        li.querySelector(".goal-delete").addEventListener("click", async () => {
+          if (!confirm("هل تريدان حذف هذا الهدف من الصندوق؟")) return;
+          try {
+            await deleteDoc(doc(db, "sharedGoals", goal.id));
+          } catch (err) {
+            console.error(err);
+            alert("تعذّر حذف الهدف.");
+          }
+        });
+
+        goalsList.appendChild(li);
+      });
+    }
+
+    function initThemePicker() {
+      themeOptions.forEach((button) => {
+        button.addEventListener("click", async () => {
+          const theme = button.dataset.theme;
+          applyTheme(theme);
+          try {
+            await setDoc(doc(db, "spaceSettings", "theme"), {
+              value: theme,
+              updatedAt: serverTimestamp(),
+              updatedBy: auth.currentUser?.uid || null
+            }, { merge: true });
+          } catch (err) {
+            console.error(err);
+            alert("تعذّر مزامنة النمط البصري.");
+          }
+        });
+      });
+    }
+
+    function applyTheme(theme) {
+      const safeTheme = THEME_NAMES[theme] ? theme : "rose";
+      document.body.dataset.theme = safeTheme;
+      themeCurrent.textContent = THEME_NAMES[safeTheme];
+      themeOptions.forEach((button) => {
+        const selected = button.dataset.theme === safeTheme;
+        button.classList.toggle("is-selected", selected);
+        button.setAttribute("aria-checked", String(selected));
+      });
+    }
+
+    function initLovePing(user) {
+      lovePing.addEventListener("click", async () => {
+        try {
+          await setDoc(doc(db, "spaceSettings", "lovePing"), {
+            nonce: (window.crypto && typeof window.crypto.randomUUID === "function" ? window.crypto.randomUUID() : String(Date.now()) + Math.random()),
+            fromUid: user.uid,
+            at: serverTimestamp()
+          });
+        } catch (err) {
+          console.error(err);
+          playLoveBurst();
+          lovePingStatus.textContent = "نبضة حب أُرسلت ✦";
+        }
+      });
+
+      if (!pingUnsubscribe) {
+        pingUnsubscribe = onSnapshot(doc(db, "spaceSettings", "lovePing"), (snap) => {
+          if (!snap.exists()) return;
+          const data = snap.data();
+          if (data.fromUid !== user.uid && data.nonce) {
+            playLoveBurst();
+            lovePingStatus.textContent = "وصلت نبضة حب من الطرف الآخر ♥";
+            setTimeout(() => {
+              lovePingStatus.textContent = "نبضة صغيرة تقول: أنا أفكر فيك ✦";
+            }, 4200);
+          }
+        }, (err) => console.error("Love ping listener:", err));
+      }
+    }
+
+    function playLoveBurst() {
+      loveBurst.classList.remove("hidden");
+      loveBurst.innerHTML = "";
+      const symbols = ["♥", "♡", "🌹", "✦", "❤"];
+      const fragment = document.createDocumentFragment();
+
+      for (let i = 0; i < 120; i++) {
+        const particle = document.createElement("span");
+        particle.className = Math.random() > .35 ? "burst-heart" : "burst-petal";
+        particle.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        particle.style.setProperty("--x", `${(Math.random() - .5) * 150}vw`);
+        particle.style.setProperty("--y", `${(Math.random() - .5) * 150}vh`);
+        particle.style.setProperty("--delay", `${Math.random() * .25}s`);
+        particle.style.setProperty("--duration", `${1.2 + Math.random() * 1.35}s`);
+        particle.style.setProperty("--size", `${.7 + Math.random() * 1.3}rem`);
+        fragment.appendChild(particle);
+      }
+
+      loveBurst.appendChild(fragment);
+      setTimeout(() => {
+        loveBurst.classList.add("hidden");
+        loveBurst.innerHTML = "";
+      }, 2900);
+    }
+
+    // أدوات مشتركة
+    function wireFormToggle(toggleBtn, form, cancelBtn, openLabel, closeLabel) {
+      toggleBtn.addEventListener("click", () => {
+        const willShow = form.classList.contains("hidden");
+        form.classList.toggle("hidden", !willShow);
+        toggleBtn.textContent = willShow ? closeLabel : openLabel;
+      });
+      cancelBtn.addEventListener("click", () => {
+        form.reset();
+        form.classList.add("hidden");
+        toggleBtn.textContent = openLabel;
+      });
+    }
+
+    async function uploadImage(file, folder) {
+      const safeName = `${Date.now()}-${file.name.replace(/[^\w.\-]/g, "_")}`;
+      const imageRef = ref(storage, `${folder}/${safeName}`);
+      await uploadBytes(imageRef, file);
+      return { url: await getDownloadURL(imageRef), path: imageRef.fullPath };
+    }
+
+    function openLightbox(url, alt) {
+      lightboxImg.src = url;
+      lightboxImg.alt = alt || "";
+      lightbox.classList.remove("hidden");
+    }
+    function closeLightbox() {
+      lightbox.classList.add("hidden");
+      lightboxImg.src = "";
+    }
+    lightboxClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+    });
+
+    // 11) الخط الزمني (Timeline)
+    let timelineInitialized = false;
+
+    function initTimeline() {
+      wireFormToggle(timelineAddToggle, timelineForm, timelineCancel, "+ إضافة ذكرى", "إخفاء النموذج");
+
+      if (timelineInitialized) return;
+      timelineInitialized = true;
+
+      timelineForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const date = timelineDateInput.value;
+        const description = timelineDescInput.value.trim();
+        const file = timelineImageInput.files[0];
+
+        if (!date || !description) return;
+
+        timelineSaveText.textContent = "جارٍ الحفظ...";
+
+        try {
+          let imageUrl = null;
+          let imagePath = null;
+          if (file) {
+            const uploaded = await uploadImage(file, "timeline");
+            imageUrl = uploaded.url;
+            imagePath = uploaded.path;
+          }
+
+          await addDoc(collection(db, "timeline"), {
+            date,
+            description,
+            imageUrl,
+            imagePath,
+            createdAt: serverTimestamp(),
+          });
+
+          timelineForm.reset();
+          timelineForm.classList.add("hidden");
+          timelineAddToggle.textContent = "+ إضافة ذكرى";
+        } catch (err) {
+          alert("تعذّر حفظ الذكرى. حاول مرة أخرى.");
+          console.error(err);
+        } finally {
+          timelineSaveText.textContent = "حفظ الذكرى";
+        }
+      });
+
+      const timelineQuery = query(collection(db, "timeline"), orderBy("date", "desc"));
+      onSnapshot(timelineQuery, (snapshot) => {
+        timelineList.innerHTML = "";
+
+        if (snapshot.empty) {
+          timelineEmpty.classList.remove("hidden");
+          return;
+        }
+        timelineEmpty.classList.add("hidden");
+
+        snapshot.forEach((docSnap) => {
+          const item = docSnap.data();
+          timelineList.appendChild(renderTimelineItem(docSnap.id, item));
+        });
+      });
+    }
+
+    function renderTimelineItem(id, item) {
+      const li = document.createElement("li");
+      li.className = "timeline-item";
+
+      li.innerHTML = `
+        <div class="timeline-dot" aria-hidden="true"></div>
+        <div class="timeline-content">
+          <div class="flex items-start justify-between gap-3">
+            <p class="timeline-date">${formatArabicDate(new Date(item.date + "T00:00:00"))}</p>
+            <button type="button" class="delete-btn" aria-label="حذف الذكرى">حذف</button>
+          </div>
+          ${item.imageUrl ? `<img src="${item.imageUrl}" alt="" class="timeline-image" />` : ""}
+          <p class="timeline-desc">${escapeHtml(item.description)}</p>
+        </div>
+      `;
+
+      if (item.imageUrl) {
+        li.querySelector(".timeline-image").addEventListener("click", () =>
+          openLightbox(item.imageUrl, item.description)
+        );
+      }
+
+      li.querySelector(".delete-btn").addEventListener("click", async () => {
+        if (!confirm("هل تريد حذف هذه الذكرى نهائياً؟")) return;
+        try {
+          if (item.imagePath) await deleteObject(ref(storage, item.imagePath)).catch(() => {});
+          await deleteDoc(doc(db, "timeline", id));
+        } catch (err) {
+          alert("تعذّر حذف الذكرى.");
+          console.error(err);
+        }
+      });
+
+      return li;
+    }
+
+    // 12) معرض الصور (Gallery)
+    let galleryInitialized = false;
+
+    function initGallery() {
+      wireFormToggle(galleryAddToggle, galleryForm, galleryCancel, "+ إضافة صورة", "إخفاء النموذج");
+
+      if (galleryInitialized) return;
+      galleryInitialized = true;
+
+      galleryForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const file = galleryImageInput.files[0];
+        const caption = galleryCaptionInput.value.trim();
+
+        if (!file) return;
+
+        gallerySaveText.textContent = "جارٍ الرفع...";
+
+        try {
+          const uploaded = await uploadImage(file, "gallery");
+
+          await addDoc(collection(db, "gallery"), {
+            imageUrl: uploaded.url,
+            imagePath: uploaded.path,
+            caption,
+            createdAt: serverTimestamp(),
+          });
+
+          galleryForm.reset();
+          galleryForm.classList.add("hidden");
+          galleryAddToggle.textContent = "+ إضافة صورة";
+        } catch (err) {
+          alert("تعذّر رفع الصورة. حاول مرة أخرى.");
+          console.error(err);
+        } finally {
+          gallerySaveText.textContent = "رفع الصورة";
+        }
+      });
+
+      const galleryQuery = query(collection(db, "gallery"), orderBy("createdAt", "desc"));
+      onSnapshot(galleryQuery, (snapshot) => {
+        galleryGrid.innerHTML = "";
+
+        if (snapshot.empty) {
+          galleryEmpty.classList.remove("hidden");
+          return;
+        }
+        galleryEmpty.classList.add("hidden");
+
+        snapshot.forEach((docSnap) => {
+          const item = docSnap.data();
+          galleryGrid.appendChild(renderGalleryItem(docSnap.id, item));
+        });
+      });
+    }
+
+    function renderGalleryItem(id, item) {
+      const figure = document.createElement("figure");
+      figure.className = "gallery-item";
+
+      figure.innerHTML = `
+        <img src="${item.imageUrl}" alt="${escapeHtml(item.caption || "")}" class="gallery-thumb" />
+        <button type="button" class="delete-btn gallery-delete" aria-label="حذف الصورة">حذف</button>
+        ${item.caption ? `<figcaption class="gallery-caption">${escapeHtml(item.caption)}</figcaption>` : ""}
+      `;
+
+      figure.querySelector(".gallery-thumb").addEventListener("click", () =>
+        openLightbox(item.imageUrl, item.caption)
+      );
+
+      figure.querySelector(".delete-btn").addEventListener("click", async (e) => {
+        e.stopPropagation();
+        if (!confirm("هل تريد حذف هذه الصورة نهائياً؟")) return;
+        try {
+          if (item.imagePath) await deleteObject(ref(storage, item.imagePath)).catch(() => {});
+          await deleteDoc(doc(db, "gallery", id));
+        } catch (err) {
+          alert("تعذّر حذف الصورة.");
+          console.error(err);
+        }
+      });
+
+      return figure;
+    }
+
+    // 13) الرسائل (Digital Letters)
+    let lettersInitialized = false;
+
+    function initLetters() {
+      wireFormToggle(lettersAddToggle, lettersForm, lettersCancel, "+ كتابة رسالة", "إخفاء النموذج");
+
+      if (lettersInitialized) return;
+      lettersInitialized = true;
+
+      lettersForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const title = letterTitleInput.value.trim();
+        const content = letterContentInput.value.trim();
+
+        if (!title || !content) return;
+
+        lettersSaveText.textContent = "جارٍ الحفظ...";
+
+        try {
+          await addDoc(collection(db, "letters"), {
+            title,
+            content,
+            createdAt: serverTimestamp(),
+          });
+
+          lettersForm.reset();
+          lettersForm.classList.add("hidden");
+          lettersAddToggle.textContent = "+ كتابة رسالة";
+        } catch (err) {
+          alert("تعذّر حفظ الرسالة. حاول مرة أخرى.");
+          console.error(err);
+        } finally {
+          lettersSaveText.textContent = "حفظ الرسالة";
+        }
+      });
+
+      const lettersQuery = query(collection(db, "letters"), orderBy("createdAt", "desc"));
+      onSnapshot(lettersQuery, (snapshot) => {
+        lettersList.innerHTML = "";
+
+        if (snapshot.empty) {
+          lettersEmpty.classList.remove("hidden");
+          return;
+        }
+        lettersEmpty.classList.add("hidden");
+
+        snapshot.forEach((docSnap) => {
+          const item = docSnap.data();
+          lettersList.appendChild(renderLetterItem(docSnap.id, item));
+        });
+      });
+    }
+
+    function renderLetterItem(id, item) {
+      const article = document.createElement("article");
+      article.className = "letter-card";
+
+      const dateLabel = item.createdAt?.toDate
+        ? formatArabicDate(item.createdAt.toDate())
+        : "";
+
+      article.innerHTML = `
+        <div class="letter-seal" aria-hidden="true">🤍</div>
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <h3 class="letter-title">${escapeHtml(item.title)}</h3>
+            ${dateLabel ? `<p class="letter-date">${dateLabel}</p>` : ""}
+          </div>
+          <button type="button" class="delete-btn" aria-label="حذف الرسالة">حذف</button>
+        </div>
+        <p class="letter-content">${escapeHtml(item.content)}</p>
+      `;
+
+      article.querySelector(".delete-btn").addEventListener("click", async () => {
+        if (!confirm("هل تريد حذف هذه الرسالة نهائياً؟")) return;
+        try {
+          await deleteDoc(doc(db, "letters", id));
+        } catch (err) {
+          alert("تعذّر حذف الرسالة.");
+          console.error(err);
+        }
+      });
+
+      return article;
+    }
+
+    // دالة مساعدة: Escape HTML
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+  </script>
+</body>
+</html>
